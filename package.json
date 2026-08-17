@@ -1,0 +1,26 @@
+{
+  "name": "composio-app-research",
+  "version": "1.0.0",
+  "description": "AI Product Ops research agent",
+  "type": "module",
+  "scripts": {
+    "research": "tsx src/research.ts",
+    "verify": "tsx src/verify.ts",
+    "analyze": "tsx src/analyze.ts",
+    "verify-sample": "tsx src/verification-sample.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@composio/core": "^0.16.0",
+    "dotenv": "^17.4.2",
+    "openai": "^7.4.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}

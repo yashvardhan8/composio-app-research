@@ -1,0 +1,9075 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>
+  Composio App Research — AI Product Ops Case Study
+</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7f7f5;
+  color: #171717;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: #3157d5;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: min(1400px, 94%);
+  margin: auto;
+}
+
+.hero {
+  background: #111111;
+  color: white;
+  padding: 72px 0 64px;
+}
+
+.hero-inner {
+  max-width: 1050px;
+}
+
+.eyebrow {
+  color: #a8b7ff;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  margin: 0 0 24px;
+}
+
+.hero p {
+  max-width: 850px;
+  font-size: 19px;
+  color: #d2d2d2;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.hero-pill {
+  border: 1px solid #444;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #ddd;
+}
+
+.nav-inner {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 12px 0;
+}
+
+nav a {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: #444;
+}
+
+section {
+  padding: 58px 0;
+}
+
+.section-title {
+  font-size: 30px;
+  letter-spacing: -.025em;
+  margin: 0 0 8px;
+}
+
+.section-subtitle {
+  color: #666;
+  margin: 0 0 28px;
+}
+
+.headline {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  max-width: 950px;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #deded9;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.card-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #777;
+  font-weight: 800;
+}
+
+.card-number {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 850;
+  margin: 12px 0 6px;
+  letter-spacing: -.04em;
+}
+
+.card-note {
+  font-size: 13px;
+  color: #666;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.insight {
+  background: white;
+  border: 1px solid #deded9;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.insight h3 {
+  margin-top: 0;
+}
+
+.finding {
+  font-weight: 750;
+}
+
+.implication {
+  color: #666;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.step {
+  background: #111;
+  color: white;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.step-number {
+  font-size: 12px;
+  color: #a8b7ff;
+  font-weight: 800;
+}
+
+.step h3 {
+  font-size: 17px;
+  margin: 12px 0 8px;
+}
+
+.step p {
+  color: #ccc;
+  font-size: 13px;
+}
+
+.proof {
+  background: white;
+  border: 1px solid #deded9;
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.accuracy {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.accuracy-box {
+  background: #f3f3f0;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.accuracy-number {
+  font-size: 35px;
+  font-weight: 850;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #deded9;
+  border-radius: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+th {
+  background: #f0f0ed;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #666;
+  position: sticky;
+  top: 48px;
+}
+
+th,
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #e7e7e3;
+  vertical-align: top;
+}
+
+td {
+  font-size: 13px;
+}
+
+tr:hover td {
+  background: #fafaf8;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #ececea;
+  margin: 2px;
+}
+
+.badge-yes,
+.badge-buildable,
+.badge-self-serve {
+  background: #dff5e6;
+  color: #14652c;
+}
+
+.badge-no,
+.badge-blocked,
+.badge-gated {
+  background: #ffe1e1;
+  color: #8c2222;
+}
+
+.badge-unclear,
+.badge-unknown {
+  background: #fff0c7;
+  color: #775600;
+}
+
+.badge-mixed,
+.badge-partially-buildable {
+  background: #e4e8ff;
+  color: #30459b;
+}
+
+.badge-oauth2,
+.badge-token,
+.badge-api-key,
+.badge-basic,
+.badge-jwt {
+  background: #eeeeee;
+  color: #333;
+}
+
+.muted {
+  color: #777;
+}
+
+.evidence {
+  min-width: 180px;
+}
+
+.evidence a {
+  font-size: 11px;
+}
+
+.hit {
+  color: #15733a;
+  font-weight: 800;
+}
+
+.miss {
+  color: #a52c2c;
+  font-weight: 800;
+}
+
+.footer {
+  background: #111;
+  color: #bbb;
+  padding: 42px 0;
+  margin-top: 40px;
+}
+
+.footer strong {
+  color: white;
+}
+
+.search {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.search input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+
+  .cards {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .workflow {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  section {
+    padding: 42px 0;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .accuracy {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 44px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="hero">
+
+  <div class="container hero-inner">
+
+    <div class="eyebrow">
+      AI Product Ops Intern · Take-home case study
+    </div>
+
+    <h1>
+      Researching 100 apps for agent-toolkit buildability.
+    </h1>
+
+    <p>
+      I built a research pipeline using Composio search and URL
+      fetching to investigate authentication, credential access,
+      API surface, MCP availability and buildability across the
+      100-app research set.
+    </p>
+
+    <div class="hero-meta">
+
+      <span class="hero-pill">
+        100 apps
+      </span>
+
+      <span class="hero-pill">
+        10 categories
+      </span>
+
+      <span class="hero-pill">
+        100/100 with evidence
+      </span>
+
+      <span class="hero-pill">
+        Human verification loop
+      </span>
+
+    </div>
+
+  </div>
+
+</header>
+
+<nav>
+
+  <div class="container nav-inner">
+
+    <a href="#findings">
+      Findings
+    </a>
+
+    <a href="#patterns">
+      Patterns
+    </a>
+
+    <a href="#agent">
+      Agent
+    </a>
+
+    <a href="#verification">
+      Verification
+    </a>
+
+    <a href="#categories">
+      Categories
+    </a>
+
+    <a href="#apps">
+      100 Apps
+    </a>
+
+  </div>
+
+</nav>
+
+<main>
+
+<section id="findings">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      The headline
+    </h2>
+
+    <p class="headline">
+      The easiest toolkit opportunities are apps with
+      documented APIs plus self-serve credentials; the main
+      friction is not finding an API, but determining whether
+      credentials and higher-value capabilities are actually
+      accessible.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-label">
+          Self-serve
+        </div>
+
+        <div class="card-number">
+          45
+        </div>
+
+        <div class="card-note">
+          45% of the research set
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">
+          Confirmed MCP
+        </div>
+
+        <div class="card-number">
+          86
+        </div>
+
+        <div class="card-note">
+          86% of apps
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">
+          Buildable
+        </div>
+
+        <div class="card-number">
+          55
+        </div>
+
+        <div class="card-note">
+          55% of apps
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">
+          Evidence coverage
+        </div>
+
+        <div class="card-number">
+          100/100
+        </div>
+
+        <div class="card-note">
+          Every verified row has evidence URLs
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="patterns">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Patterns across the 100 apps
+    </h2>
+
+    <p class="section-subtitle">
+      The analysis is based on the structured verification dataset,
+      not manually typed summary numbers.
+    </p>
+
+    <div class="insight-grid">
+
+      
+            <article class="insight">
+
+              <h3>
+                Self-serve vs gated access
+              </h3>
+
+              <p class="finding">
+                45 of 100 apps are classified as self-serve, 39 are mixed, 4 are gated, and 12 are unknown.
+              </p>
+
+              <p class="implication">
+                Credential acquisition is a major determinant of toolkit buildability. Mixed-access apps may be technically buildable but require additional account or plan constraints.
+              </p>
+
+            </article>
+          
+            <article class="insight">
+
+              <h3>
+                MCP availability
+              </h3>
+
+              <p class="finding">
+                86 apps have confirmed MCP evidence, 3 have evidence against official MCP support, and 11 remain unclear.
+              </p>
+
+              <p class="implication">
+                MCP can reduce the amount of API-specific integration work, but MCP mentions must be distinguished from third-party implementations.
+              </p>
+
+            </article>
+          
+            <article class="insight">
+
+              <h3>
+                Buildability
+              </h3>
+
+              <p class="finding">
+                55 apps are buildable, 41 are partially buildable, and 1 are blocked based on the collected evidence.
+              </p>
+
+              <p class="implication">
+                The easiest toolkit candidates combine a documented API with self-serve credentials or confirmed MCP support.
+              </p>
+
+            </article>
+          
+            <article class="insight">
+
+              <h3>
+                Authentication
+              </h3>
+
+              <p class="finding">
+                The most frequently detected authentication methods are OAuth2 (95), Token (71), API key (58).
+              </p>
+
+              <p class="implication">
+                OAuth2 and token-based authentication patterns are important because they determine the credential and connection flow an agent toolkit must implement.
+              </p>
+
+            </article>
+          
+            <article class="insight">
+
+              <h3>
+                API surface
+              </h3>
+
+              <p class="finding">
+                The most frequently detected API surfaces are REST (71), GraphQL (69), SDK (20), Webhooks (10), Documented API surface not clearly identified (5).
+              </p>
+
+              <p class="implication">
+                REST and related documented interfaces provide the clearest starting point for building agent-callable toolkits.
+              </p>
+
+            </article>
+          
+            <article class="insight">
+
+              <h3>
+                Category differences
+              </h3>
+
+              <p class="finding">
+                The strongest buildability categories are Support and Helpdesk (90%), Communications and Messaging (80%), Marketing, Ads, Email and Social (70%).
+              </p>
+
+              <p class="implication">
+                Category-level differences help prioritize which app families should be tackled first.
+              </p>
+
+            </article>
+          
+            <article class="insight">
+
+              <h3>
+                Harder categories
+              </h3>
+
+              <p class="finding">
+                The lowest buildability categories are Developer, Infra and Data platforms (20%), CRM and Sales (40%), Finance and Fintech (40%).
+              </p>
+
+              <p class="implication">
+                Lower-buildability categories should be reviewed for access restrictions, unclear API documentation, and account-level requirements before engineering investment.
+              </p>
+
+            </article>
+          
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="agent">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      The research agent
+    </h2>
+
+    <p class="section-subtitle">
+      A repeatable pipeline replaced manual research across
+      the 100-app set.
+    </p>
+
+    <div class="workflow">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Input</h3>
+        <p>
+          Load the predefined 100-app research set with
+          category and website hints.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Search</h3>
+        <p>
+          Use Composio Web Search to find official developer,
+          API, authentication and access documentation.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Fetch</h3>
+        <p>
+          Fetch selected public documentation pages to collect
+          evidence rather than relying only on search snippets.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3>Verify</h3>
+        <p>
+          Structure authentication, access, API surface, MCP,
+          buildability and blockers from the collected evidence.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">05</div>
+        <h3>Analyze</h3>
+        <p>
+          Aggregate all 100 structured results to identify
+          cross-category patterns and toolkit opportunities.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="proof" style="margin-top:20px">
+
+      <h3>
+        Where the human was needed
+      </h3>
+
+      <p>
+        The first MCP classifier over-interpreted search results
+        mentioning MCP. Manual inspection showed that a third-party
+        MCP server is not the same as official MCP support.
+        The verification loop therefore tightened the classifier
+        and introduced an explicit <strong>unclear</strong> state
+        instead of guessing.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="verification">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Accuracy verification
+    </h2>
+
+    <p class="section-subtitle">
+      A 10-app sample was manually checked against the collected
+      documentation and then compared again after the verification
+      logic was improved.
+    </p>
+
+    <div class="accuracy">
+
+      <div class="accuracy-box">
+
+        <div class="card-label">
+          First pass
+        </div>
+
+        <div class="accuracy-number">
+          80%
+        </div>
+
+        <div class="card-note">
+          8
+          /
+          10
+          correct
+        </div>
+
+      </div>
+
+      <div class="accuracy-box">
+
+        <div class="card-label">
+          After verification loop
+        </div>
+
+        <div class="accuracy-number">
+          100%
+        </div>
+
+        <div class="card-note">
+          10
+          /
+          10
+          correct
+        </div>
+
+      </div>
+
+      <div class="accuracy-box">
+
+        <div class="card-label">
+          Improvement
+        </div>
+
+        <div class="accuracy-number">
+          +20 percentage points
+        </div>
+
+        <div class="card-note">
+          Percentage points
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>First pass</th>
+            <th>Human verified</th>
+            <th>Final agent</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          
+        <tr>
+          <td>
+            <strong>Salesforce</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>HubSpot</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Pipedrive</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Attio</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Twenty</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Podio</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Zoho CRM</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Close</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Copper</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-no">
+      no
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-no">
+      no
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>DealCloud</strong>
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            <span class="hit">✓ Correct</span>
+          </td>
+        </tr>
+      
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="categories">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Category-level matrix
+    </h2>
+
+    <p class="section-subtitle">
+      Comparing access, MCP and buildability by category exposes
+      where toolkit work is likely to be easiest or hardest.
+    </p>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Apps</th>
+            <th>Self-serve</th>
+            <th>Mixed</th>
+            <th>Gated</th>
+            <th>MCP yes</th>
+            <th>Buildable</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          
+        <tr>
+          <td>
+            <strong>CRM and Sales</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            4
+            <span class="muted">
+              (40%)
+            </span>
+          </td>
+
+          <td>6</td>
+
+          <td>0</td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+
+          <td>
+            4
+            <span class="muted">
+              (40%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Support and Helpdesk</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+
+          <td>2</td>
+
+          <td>0</td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+
+          <td>
+            9
+            <span class="muted">
+              (90%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Communications and Messaging</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            7
+            <span class="muted">
+              (70%)
+            </span>
+          </td>
+
+          <td>2</td>
+
+          <td>0</td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Marketing, Ads, Email and Social</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            6
+            <span class="muted">
+              (60%)
+            </span>
+          </td>
+
+          <td>1</td>
+
+          <td>1</td>
+
+          <td>
+            9
+            <span class="muted">
+              (90%)
+            </span>
+          </td>
+
+          <td>
+            7
+            <span class="muted">
+              (70%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Ecommerce</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            5
+            <span class="muted">
+              (50%)
+            </span>
+          </td>
+
+          <td>4</td>
+
+          <td>0</td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+
+          <td>
+            5
+            <span class="muted">
+              (50%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Data, SEO and Scraping</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            4
+            <span class="muted">
+              (40%)
+            </span>
+          </td>
+
+          <td>3</td>
+
+          <td>1</td>
+
+          <td>
+            10
+            <span class="muted">
+              (100%)
+            </span>
+          </td>
+
+          <td>
+            6
+            <span class="muted">
+              (60%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Developer, Infra and Data platforms</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            0
+            <span class="muted">
+              (0%)
+            </span>
+          </td>
+
+          <td>8</td>
+
+          <td>0</td>
+
+          <td>
+            10
+            <span class="muted">
+              (100%)
+            </span>
+          </td>
+
+          <td>
+            2
+            <span class="muted">
+              (20%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Productivity and Project Management</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            6
+            <span class="muted">
+              (60%)
+            </span>
+          </td>
+
+          <td>3</td>
+
+          <td>1</td>
+
+          <td>
+            9
+            <span class="muted">
+              (90%)
+            </span>
+          </td>
+
+          <td>
+            6
+            <span class="muted">
+              (60%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>Finance and Fintech</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            3
+            <span class="muted">
+              (30%)
+            </span>
+          </td>
+
+          <td>4</td>
+
+          <td>1</td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+
+          <td>
+            4
+            <span class="muted">
+              (40%)
+            </span>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>
+            <strong>AI, Research and Media-native</strong>
+          </td>
+
+          <td>10</td>
+
+          <td>
+            2
+            <span class="muted">
+              (20%)
+            </span>
+          </td>
+
+          <td>6</td>
+
+          <td>0</td>
+
+          <td>
+            8
+            <span class="muted">
+              (80%)
+            </span>
+          </td>
+
+          <td>
+            4
+            <span class="muted">
+              (40%)
+            </span>
+          </td>
+        </tr>
+      
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="apps">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      The 100-app research table
+    </h2>
+
+    <p class="section-subtitle">
+      Every row is backed by collected evidence. The first three
+      evidence URLs are shown for readability; the underlying
+      dataset retains all evidence URLs.
+    </p>
+
+    <div class="search">
+
+      <input
+        id="appSearch"
+        type="search"
+        placeholder="Search apps, categories, auth, MCP, buildability..."
+      />
+
+    </div>
+
+    <div class="table-wrap">
+
+      <table id="appsTable">
+
+        <thead>
+
+          <tr>
+
+            <th>#</th>
+            <th>App</th>
+            <th>Category</th>
+            <th>What it does</th>
+            <th>Auth</th>
+            <th>Access</th>
+            <th>API surface</th>
+            <th>MCP</th>
+            <th>Buildability</th>
+            <th>Main blocker</th>
+            <th>Evidence</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          
+        <tr>
+          <td>1</td>
+
+          <td>
+            <strong>Salesforce</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Salesforce is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.salesforce.com/docs/platform/graphql/guide/authorization.html" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.salesforce.com/docs/platform/graphql/guide/get-started-graphql.html" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/sforce_rest_api.htm" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>2</td>
+
+          <td>
+            <strong>HubSpot</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            HubSpot is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="***REDACTED***" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>3</td>
+
+          <td>
+            <strong>Pipedrive</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Pipedrive is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.pipedrive.com/docs/api/v1" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://pipedrive.readme.io/docs/core-api-concepts-about-pipedrive-api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://pipedrive.readme.io/docs/marketplace-oauth-api" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>4</td>
+
+          <td>
+            <strong>Attio</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Attio is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://attio.mintlify.app/rest-api/guides/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://attio.com/help/reference/apps/generating-an-api-key" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.attio.com/sdk/guides/querying-attio-data" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>5</td>
+
+          <td>
+            <strong>Twenty</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Twenty is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, Webhooks
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.twenty.com/developers/extend/api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.twenty.com/developers/extend/oauth" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://twentyhq-twenty.mintlify.app/developers/api/authentication" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>6</td>
+
+          <td>
+            <strong>Podio</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Podio is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://apis.io/apis/podio/rest-api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://apis.io/providers/podio/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://raw.githubusercontent.com/api-evangelist/podio/refs/heads/main/openapi/podio-oauth-api-openapi.yml" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>7</td>
+
+          <td>
+            <strong>Zoho CRM</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Zoho CRM is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://www.zoho.com/crm/developer/docs/api/v8/access-refresh.html" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://www.zoho.com/crm/developer/docs/api/graphql/graphql-authorization.html" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://www.zoho.com/crm/developer/docs/api/v8/register-client.html" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>8</td>
+
+          <td>
+            <strong>Close</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Close is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, Webhooks
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.close.com/api/overview" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.close.com/topics/authentication/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.close.com/api/resources/webhooks/list.md" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>9</td>
+
+          <td>
+            <strong>Copper</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            Copper is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-no">
+      no
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No official MCP support was established from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.copper.com/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.copper.com/introduction/authentication.html" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.copper.com/introduction/oauth/quickstart.html" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>10</td>
+
+          <td>
+            <strong>DealCloud</strong>
+          </td>
+
+          <td>
+            CRM and Sales
+          </td>
+
+          <td>
+            DealCloud is a crm and sales application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://api.docs.dealcloud.com/docs/token" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://api.docs.dealcloud.com/docs" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://api.docs.dealcloud.com/docs/apikeys" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>11</td>
+
+          <td>
+            <strong>Zendesk</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Zendesk is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            Webhooks
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.zendesk.com/documentation/authentication/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.zendesk.com/api-reference/introduction/security-and-auth/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.zendesk.com/documentation/authentication/oauth-vs-api-tokens/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>12</td>
+
+          <td>
+            <strong>Intercom</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Intercom is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.intercom.com/docs/references/rest-api/api.intercom.io" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.intercom.com/docs" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.intercom.com/docs/build-an-integration/learn-more/authentication" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>13</td>
+
+          <td>
+            <strong>Freshdesk</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Freshdesk is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.freshdesk.com/api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.freshdesk.com/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.freshdesk.com/api/v1/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>14</td>
+
+          <td>
+            <strong>Front</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Front is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://dev.frontapp.com/docs/create-and-revoke-api-tokens" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://dev.frontapp.com/me/docs/authentication" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://dev.frontapp.com/reference" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>15</td>
+
+          <td>
+            <strong>Pylon</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Pylon is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.usepylon.com/pylon-docs/developer/api/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://app.getpylon.com/docs/api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://support.usepylon.com/articles/4735104435-how-do-i-create-an-api-token" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>16</td>
+
+          <td>
+            <strong>LiveAgent</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            LiveAgent is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://faq.liveagent.com/535002-LiveAgent-API-v1-vs-v3-Authentication-Differences-API-Key-Management-and-Resolving-403-Errors" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://support.liveagent.com/911737-API-v3" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://support.liveagent.com/741982-API-key" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>17</td>
+
+          <td>
+            <strong>Plain</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Plain is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://help.plain.com/article/api-quickstart" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://github.com/api-evangelist/plain-support/blob/main/graphql/plain-support-graphql.md" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://raw.githubusercontent.com/api-evangelist/plain-support/refs/heads/main/openapi/plain-support-graphql-api-openapi.yml" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>18</td>
+
+          <td>
+            <strong>Help Scout</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Help Scout is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            Documented API surface not clearly identified
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.helpscout.com/mailbox-api/overview/authentication/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.helpscout.com/llms.txt" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.helpscout.com/docs-api/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>19</td>
+
+          <td>
+            <strong>Gorgias</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Gorgias is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.gorgias.com/reference/introduction" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.gorgias.com/reference/authentication" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.gorgias.com/docs/access-tokens-api-keys" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>20</td>
+
+          <td>
+            <strong>Gladly</strong>
+          </td>
+
+          <td>
+            Support and Helpdesk
+          </td>
+
+          <td>
+            Gladly is a support and helpdesk application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, Webhooks
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.gladly.com/rest/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.gladly.com/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://help.gladly.com/developer-tutorials/docs/setup-and-testing" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>21</td>
+
+          <td>
+            <strong>Slack</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Slack is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.slack.dev/apis/web-api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.slack.dev/faq/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.slack.dev/apis/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>22</td>
+
+          <td>
+            <strong>Twilio</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Twilio is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://www.twilio.com/docs/usage/requests-to-twilio" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://www.twilio.com/docs/iam/api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://www.twilio.com/docs/iam/api-keys" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>23</td>
+
+          <td>
+            <strong>Zoho Cliq</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Zoho Cliq is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://www.zoho.com/cliq/help/restapi/v3/introduction/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://www.zoho.com/cliq/help/restapi/v2/introduction/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://www.zoho.com/cliq/help/restapi/v3/oauth/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>24</td>
+
+          <td>
+            <strong>Lark</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Lark is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://open.larksuite.com/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://open.larksuite.com/document/server-docs/getting-started/terminology" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://open.larksuite.com/document/server-docs/getting-started/api-access-token/app-access-token-development-guide" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>25</td>
+
+          <td>
+            <strong>Pumble</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Pumble is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.pumble.com/#description/api-endpoints-usage" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://cake-com.github.io/pumble-node-sdk/api-client.html" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>26</td>
+
+          <td>
+            <strong>Discord</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Discord is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.discord.com/developers/reference" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.discord.com/developers/quick-start/overview-of-apps" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.discord.com/developers/discord-social-sdk/how-to/use-with-discord-apis" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>27</td>
+
+          <td>
+            <strong>Telegram</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Telegram is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://core.telegram.org/api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://core.telegram.org/api/obtaining_api_id" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>28</td>
+
+          <td>
+            <strong>WhatsApp Business</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            WhatsApp Business is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/overview/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.facebook.com/docs/whatsapp/business-management-api/reference/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>29</td>
+
+          <td>
+            <strong>Aircall</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Aircall is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, Webhooks
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.aircall.io/docs/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.aircall.io/docs/your-first-api-call" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.aircall.io/docs/outbound-calls" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>30</td>
+
+          <td>
+            <strong>Vonage</strong>
+          </td>
+
+          <td>
+            Communications and Messaging
+          </td>
+
+          <td>
+            Vonage is a communications and messaging application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+   
+    <span class="badge badge-jwt">
+      JWT
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, Webhooks
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.vonage.com/en/getting-started/overview" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.vonage.com/en/verify/concepts/authentication" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.vonage.com/en/getting-started/concepts/authentication" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>31</td>
+
+          <td>
+            <strong>Google Ads</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            Google Ads is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            Documented API surface not clearly identified
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Public API surface was not clearly established from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.google.com/google-ads/api/rest/auth" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.google.com/google-ads/api/docs/concepts/call-structure" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.google.com/google-ads/api/rest/overview" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>32</td>
+
+          <td>
+            <strong>Meta Ads</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            Meta Ads is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.facebook.com/docs/marketing-api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://adlibrary.com/posts/meta-ads-api-integration-guide" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://www.facebook.com/ads/library/api/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>33</td>
+
+          <td>
+            <strong>LinkedIn Ads</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            LinkedIn Ads is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-no">
+      no
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            No official MCP support was established from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/ads-overview?view=li-lms-2026-06" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://learn.microsoft.com/en-us/linkedin/marketing/?view=li-lms-2026-07" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://learn.microsoft.com/en-us/linkedin/marketing/media-planning/media-planning-usecase?view=li-lms-2026-05" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>34</td>
+
+          <td>
+            <strong>GoHighLevel</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            GoHighLevel is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://github.com/gohighlevel/highlevel-api-docs" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://help.gohighlevel.com/support/solutions/articles/155000007096-api-center-of-excellence-python-and-php-sdks" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://github.com/GoHighLevel/highlevel-api-python" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>35</td>
+
+          <td>
+            <strong>Mailchimp</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            Mailchimp is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://mailchimp.com/developer/marketing/docs/fundamentals/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://mailchimp.com/developer/marketing/docs/methods-parameters/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>36</td>
+
+          <td>
+            <strong>Klaviyo</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            Klaviyo is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-gated">
+      gated
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Credential or API access requires a paid plan, approval, partnership, or sales process.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.klaviyo.com/en/docs/authenticate_" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.klaviyo.com/en/reference/api_overview" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.klaviyo.com/en/docs/set_up_oauth" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>37</td>
+
+          <td>
+            <strong>systeme.io</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            systeme.io is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, Webhooks, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.systeme.io/reference/api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://rollout.com/integration-guides/systeme.io/how-to-build-a-public-systemeio-integration-building-the-auth-flow" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://help.systeme.io/article/2323-how-to-use-systeme-io-public-api" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>38</td>
+
+          <td>
+            <strong>Pinterest</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            Pinterest is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.pinterest.com/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://raw.githubusercontent.com/pinterest/api-description/v5.12.0/v5/openapi.yaml" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.pinterest.com/docs/getting-started/authentication/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>39</td>
+
+          <td>
+            <strong>Threads</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            Threads is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            Documented API surface not clearly identified
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Public API surface was not clearly established from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.facebook.com/docs/threads" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.facebook.com/docs/threads/overview/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.facebook.com/docs/threads/get-started/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>40</td>
+
+          <td>
+            <strong>SendGrid</strong>
+          </td>
+
+          <td>
+            Marketing, Ads, Email and Social
+          </td>
+
+          <td>
+            SendGrid is a marketing, ads, email and social application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://www.twilio.com/docs/sendgrid/api-reference" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://www.twilio.com/docs/sendgrid/for-developers/sending-email/api-getting-started" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>41</td>
+
+          <td>
+            <strong>Shopify</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            Shopify is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://shopify.dev/docs/apps/build/authentication-authorization" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://shopify.dev/docs/api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://shopify.dev/docs/apps/build/authentication-authorization/client-secrets" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>42</td>
+
+          <td>
+            <strong>WooCommerce</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            WooCommerce is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.woocommerce.com/docs/apis/rest-api/authentication/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.woocommerce.com/docs/apis/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.woocommerce.com/docs/apis/dual-api/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>43</td>
+
+          <td>
+            <strong>BigCommerce</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            BigCommerce is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.bigcommerce.com/developer/api-reference/rest/admin/overview" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.bigcommerce.com/developer/api-reference/rest/overview" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>44</td>
+
+          <td>
+            <strong>Salesforce Commerce Cloud</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            Salesforce Commerce Cloud is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+   
+    <span class="badge badge-jwt">
+      JWT
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.salesforce.com/docs/commerce/b2c-commerce/guide/custom-apis.html" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.salesforce.com/docs/commerce/commerce-solutions/guide/why-use-scapi.html" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.salesforce.com/docs/commerce/commerce-api/references/auth?meta=getWellknownOpenidConfiguration" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>45</td>
+
+          <td>
+            <strong>Magento</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            Magento is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+   
+    <span class="badge badge-jwt">
+      JWT
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.adobe.com/commerce/webapi/get-started/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.adobe.com/commerce/webapi/get-started/authentication/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>46</td>
+
+          <td>
+            <strong>Squarespace</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            Squarespace is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            Webhooks
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.squarespace.com/commerce-apis/authentication-and-permissions" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://commerce-apis.squarespace.com/commerce-apis" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.squarespace.com/commerce-apis/products" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>47</td>
+
+          <td>
+            <strong>Ecwid</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            Ecwid is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.ecwid.com/get-started/make-your-first-api-request" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://github.com/Ecwid/ecwid-api-docs/blob/master/includes/_authentication.md" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.ecwid.com/develop-apps/app-settings" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>48</td>
+
+          <td>
+            <strong>Gumroad</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            Gumroad is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://apis.io/apis/gumroad/v2-api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://rollout.com/integration-guides/gumroad/api-essentials" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://apis.io/graphqls/gumroad/gumroad-graphql/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>49</td>
+
+          <td>
+            <strong>Amazon Selling Partner</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            Amazon Selling Partner is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer-docs.amazon.com/sp-api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer-docs.amazon/sp-api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.amazonservices.com/datakiosk" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>50</td>
+
+          <td>
+            <strong>fanbasis</strong>
+          </td>
+
+          <td>
+            Ecommerce
+          </td>
+
+          <td>
+            fanbasis is a ecommerce application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, Webhooks, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://www.fanbasis.com/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://commasdocs.com/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://www.npmjs.com/package/commas-cli" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>51</td>
+
+          <td>
+            <strong>DataForSEO</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            DataForSEO is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.dataforseo.com/v3/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://dataforseo.com/docs" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://dataforseo.com/blog/a-kickstart-guide-to-using-dataforseo-apis" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>52</td>
+
+          <td>
+            <strong>SE Ranking</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            SE Ranking is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://seranking.com/api/how-to-get-api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://seranking.com/api/project/getting-started/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://help.seranking.com/hc/en-us/articles/26182120787740-SE-Ranking-s-API-FAQ" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>53</td>
+
+          <td>
+            <strong>Ahrefs</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            Ahrefs is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.ahrefs.com/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://help.ahrefs.com/en/articles/6559232-about-api-v3" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.ahrefs.com/en/ahrefs-connect/docs/legacy-developers" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>54</td>
+
+          <td>
+            <strong>MrScraper</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            MrScraper is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.mrscraper.com/docs/api/overview" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.mrscraper.com/docs/api/authentication" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.mrscraper.com/docs/getting-started/api-token" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>55</td>
+
+          <td>
+            <strong>Apify</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            Apify is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.apify.com/api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.apify.com/integrations/api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.apify.com/api/v2/getting-started" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>56</td>
+
+          <td>
+            <strong>Firecrawl</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            Firecrawl is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-gated">
+      gated
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Credential or API access requires a paid plan, approval, partnership, or sales process.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.firecrawl.dev/api-reference/introduction" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.firecrawl.dev/agent-source-of-truth/curl" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.firecrawl.dev/api-reference/endpoint/scrape" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>57</td>
+
+          <td>
+            <strong>Bright Data</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            Bright Data is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.brightdata.com/api-reference/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.brightdata.com/api-reference/rest-api/serp/serp-api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.brightdata.com/cli/commands" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>58</td>
+
+          <td>
+            <strong>Sherlock</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            Sherlock is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.ansys.com/docs/sherlock" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://sherlock.docs.pyansys.com/version/stable/api/index.html" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.ansys.com/docs/sherlock-apis-2026-r1/sherlock-reference.md" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>59</td>
+
+          <td>
+            <strong>Waterfall.io</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            Waterfall.io is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.waterfall.io/llms.txt" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.waterfall.io/v1/api-keys-create" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.waterfall.io/v1/contact-enrichment-finder" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>60</td>
+
+          <td>
+            <strong>Clay</strong>
+          </td>
+
+          <td>
+            Data, SEO and Scraping
+          </td>
+
+          <td>
+            Clay is a data, seo and scraping application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.clay.com/public-api/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.clay.com/quickstart" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://university.clay.com/docs/connect-to-clay-mcp" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>61</td>
+
+          <td>
+            <strong>GitHub</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            GitHub is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.github.com/en/graphql/guides/introduction-to-graphql" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>62</td>
+
+          <td>
+            <strong>Vercel</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Vercel is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://vercel.com/docs/accounts/access-tokens" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://vercel.com/docs/integrations/create-integration/vercel-api-integrations" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://vercel.com/docs/rest-api/authentication" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>63</td>
+
+          <td>
+            <strong>Netlify</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Netlify is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://open-api.netlify.com/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.netlify.com/extend/building-code-agents/apis-for-code-agents/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>64</td>
+
+          <td>
+            <strong>Cloudflare</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Cloudflare is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.cloudflare.com/fundamentals/api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.cloudflare.com/analytics/graphql-api/getting-started/authentication/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.cloudflare.com/fundamentals/api/get-started/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>65</td>
+
+          <td>
+            <strong>Supabase</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Supabase is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-jwt">
+      JWT
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://supabase.com/docs/guides/graphql" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://supabase.com/docs/guides/getting-started/api-keys" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://supabase.com/docs/guides/auth" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>66</td>
+
+          <td>
+            <strong>Neo4j</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Neo4j is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+   
+    <span class="badge badge-jwt">
+      JWT
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://neo4j.com/docs/query-api/current/authentication-authorization/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://neo4j.com/docs/query-api/current/query/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://neo4j.com/docs/graphql/3/authentication-and-authorization/configuration/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>67</td>
+
+          <td>
+            <strong>Snowflake</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Snowflake is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+   
+    <span class="badge badge-jwt">
+      JWT
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.snowflake.com/en/en/developer-guide/snowflake-rest-api/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.snowflake.com/en/en/developer-guide/sql-api/reference" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.snowflake.com/en/developer-guide/sql-api" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>68</td>
+
+          <td>
+            <strong>MongoDB Atlas</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            MongoDB Atlas is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://www.mongodb.com/docs/atlas/configure-api-access" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://www.mongodb.com/docs/atlas/architecture/current/auth/authentication/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>69</td>
+
+          <td>
+            <strong>Datadog</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Datadog is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.datadoghq.com/api/latest.md" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.datadoghq.com/api/latest/authentication/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.datadoghq.com/extend/authorization.md" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>70</td>
+
+          <td>
+            <strong>Sentry</strong>
+          </td>
+
+          <td>
+            Developer, Infra and Data platforms
+          </td>
+
+          <td>
+            Sentry is a developer, infra and data platforms application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.sentry.io/api/requests/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.sentry.io/api/auth/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="***REDACTED***" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>71</td>
+
+          <td>
+            <strong>Notion</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Notion is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-gated">
+      gated
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Credential or API access requires a paid plan, approval, partnership, or sales process.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.notion.com/reference/intro" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.notion.com/reference/authentication" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.notion.com/guides/get-started/overview" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>72</td>
+
+          <td>
+            <strong>Airtable</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Airtable is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://airtable.com/developers/web/api/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://support.airtable.com/articles/9934989703-creating-personal-access-tokens" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://airtable.com/developers/web/api/changelog" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>73</td>
+
+          <td>
+            <strong>Linear</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Linear is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL, Webhooks, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://linear.app/developers/graphql" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://linear.app/docs/api-and-webhooks" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://linear.app/developers" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>74</td>
+
+          <td>
+            <strong>Jira</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Jira is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v2/intro/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.atlassian.com/cloud/jira/platform/security-for-other-integrations/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.atlassian.com/cloud/jira/software/basic-auth-for-rest-apis/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>75</td>
+
+          <td>
+            <strong>Asana</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Asana is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.asana.com/reference/rest-api-reference" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.asana.com/docs/quick-start" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.asana.com/docs/authentication" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>76</td>
+
+          <td>
+            <strong>Monday.com</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Monday.com is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.monday.com/api-reference/docs/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.monday.com/apps/docs/oauth" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.monday.com/api-reference/docs/getting-started" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>77</td>
+
+          <td>
+            <strong>ClickUp</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            ClickUp is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.clickup.com/docs/Getting%20Started" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.clickup.com/docs/open-api-spec" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.clickup.com/docs/authentication" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>78</td>
+
+          <td>
+            <strong>Coda</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Coda is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://www.postman.com/codaio/coda-workspace/collection/0vy7uxn/coda-api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://rollout.com/integration-guides/coda/api-essentials" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://apis.io/security/coda/coda-authentication/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>79</td>
+
+          <td>
+            <strong>Smartsheet</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Smartsheet is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.smartsheet.com/api/smartsheet/openapi" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.smartsheet.com/api/smartsheet/openapi/tokens" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>80</td>
+
+          <td>
+            <strong>Harvest</strong>
+          </td>
+
+          <td>
+            Productivity and Project Management
+          </td>
+
+          <td>
+            Harvest is a productivity and project management application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://help.getharvest.com/api-v2/introduction/overview/general/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://help.getharvest.com/api-v2/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>81</td>
+
+          <td>
+            <strong>Stripe</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            Stripe is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-gated">
+      gated
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Credential or API access requires a paid plan, approval, partnership, or sales process.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.stripe.com/apis" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.stripe.com/api?s...=" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.stripe.com/api/authentication" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>82</td>
+
+          <td>
+            <strong>Plaid</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            Plaid is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://plaid.com/docs/api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://plaid.com/docs/api/oauth/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://plaid.com/docs/link/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>83</td>
+
+          <td>
+            <strong>Binance</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            Binance is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.binance.com/docs/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.binance.com/docs/binance-spot-api-docs/websocket-api/general-requests" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.binance.com/docs/fiat/general-info" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>84</td>
+
+          <td>
+            <strong>Paygent Connect</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            Paygent Connect is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-no">
+      no
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            No official MCP support was established from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://qiita.com/ryotaro_tech/items/b665720d139282671949" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://creative-studio.jp/post-426/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://mpmanual.cs-cart.jp/4171jp1/ja/topic/paygent-settlement" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>85</td>
+
+          <td>
+            <strong>iPayX</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            iPayX is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://github.com/iPAYX-Technologies/mcp-fx-audit/blob/main/README.md" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://github.com/Ipayx-stellar/mcp-fx-audit" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://mcp.so/servers/mcp-fx-audit" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>86</td>
+
+          <td>
+            <strong>QuickBooks</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            QuickBooks is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://help.developer.intuit.com/s/article/Why-do-I-need-to-use-OAuth-2" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/faq" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>87</td>
+
+          <td>
+            <strong>Xero</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            Xero is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            Documented API surface not clearly identified
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Public API surface was not clearly established from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.xero.com/faq" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.xero.com/faq/getting-started" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.xero.com/faq/oauth2" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>88</td>
+
+          <td>
+            <strong>Brex</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            Brex is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developer.brex.com/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developer.brex.com/guides/authentication" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developer.brex.com/guides/quickstart" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>89</td>
+
+          <td>
+            <strong>Ramp</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            Ramp is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-basic">
+      Basic
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            Documented API surface not clearly identified
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-blocked">
+      blocked
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.ramp.com/llms-guides/authorization.txt" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://support.ramp.com/hc/en-us/articles/25329686691603-What-to-do-if-OAuth-credentials-are-leaked" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.ramp.com/llms-guides/getting-started.txt" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>90</td>
+
+          <td>
+            <strong>PitchBook</strong>
+          </td>
+
+          <td>
+            Finance and Fintech
+          </td>
+
+          <td>
+            PitchBook is a finance and fintech application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://pitchbook.com/blog/what-is-direct-data" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://ilpa.org/wp-content/uploads/2021/05/ILPA-Technology-Vendor-Factsheet-PitchBook.pdf" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://scrapegraphai.com/blog/pitchbook-api" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>91</td>
+
+          <td>
+            <strong>NotebookLM</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            NotebookLM is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      Unknown
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://roomi-fields.github.io/notebooklm-mcp/notebooklm-rest-api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://k-dash.github.io/nblm-rs/getting-started/authentication/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://k-dash.github.io/nblm-rs/python/api-reference/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>92</td>
+
+          <td>
+            <strong>Otter AI</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            Otter AI is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://apis.io/apis/otter-ai/otter-ai-api/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://github.com/api-evangelist/otter-ai" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>93</td>
+
+          <td>
+            <strong>Fathom</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            Fathom is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://developers.fathom.ai/api-overview" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://help.fathom.video/en/articles/8368641" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://developers.fathom.ai/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>94</td>
+
+          <td>
+            <strong>Consensus</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            Consensus is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://consensus.app/home/api/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://agentsapis.com/consensus-api/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.consensus.app/reference/v1_quick_search" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>95</td>
+
+          <td>
+            <strong>Reducto</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            Reducto is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.reducto.ai/agent-guide" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://reducto.ai/developers" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.reducto.ai/studio-account" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>96</td>
+
+          <td>
+            <strong>Devin</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            Devin is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.devin.ai/api-reference/overview" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.devin.ai/api-reference/authentication" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.devin.ai/api-reference/getting-started/enterprise-quickstart" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>97</td>
+
+          <td>
+            <strong>higgsfield</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            higgsfield is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            REST, SDK
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://docs.higgsfield.ai/docs" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://docs.higgsfield.ai/docs/how-to/introduction" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://apis.io/security/higgsfield/higgsfield-authentication/" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>98</td>
+
+          <td>
+            <strong>Mermaid CLI</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            Mermaid CLI is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unknown">
+      unknown
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No major blocker identified from the collected evidence.
+          </td>
+
+          <td class="evidence">
+            <a href="https://github.com/mermaid-js/mermaid-cli" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://www.npmjs.com/package/@mermaid-js/mermaid-cli" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://deepwiki.com/mermaid-js/mermaid-cli/2-installation-and-usage" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>99</td>
+
+          <td>
+            <strong>YouTube Transcript</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            YouTube Transcript is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-api-key">
+      API key
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-self-serve">
+      self-serve
+    </span>
+  
+          </td>
+
+          <td>
+            REST
+          </td>
+
+          <td>
+            
+    <span class="badge badge-unclear">
+      unclear
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-buildable">
+      buildable
+    </span>
+  
+          </td>
+
+          <td>
+            No confirmed official MCP evidence was established from the MCP-specific search.
+          </td>
+
+          <td class="evidence">
+            <a href="https://outlierkit.com/resources/youtube-api-guide/" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://blog.yttranscript.app/youtube-transcript-api" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://github.com/zemse/yt/blob/fd92fb17c6693d677038c8e329e4daf3ccaaf69a/RESEARCH.md" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        <tr>
+          <td>100</td>
+
+          <td>
+            <strong>Grain</strong>
+          </td>
+
+          <td>
+            AI, Research and Media-native
+          </td>
+
+          <td>
+            Grain is a ai, research and media-native application.
+          </td>
+
+          <td>
+            
+    <span class="badge badge-oauth2">
+      OAuth2
+    </span>
+   
+    <span class="badge badge-token">
+      Token
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-mixed">
+      mixed
+    </span>
+  
+          </td>
+
+          <td>
+            GraphQL
+          </td>
+
+          <td>
+            
+    <span class="badge badge-yes">
+      yes
+    </span>
+  
+          </td>
+
+          <td>
+            
+    <span class="badge badge-partially-buildable">
+      partially-buildable
+    </span>
+  
+          </td>
+
+          <td>
+            Some API access is self-serve, while other capabilities require paid access, approval, or account-level permissions.
+          </td>
+
+          <td class="evidence">
+            <a href="https://support.grain.com/en/articles/15507288-grain-api" target="_blank" rel="noopener">
+                Evidence 1
+              </a> · <a href="https://developers.grain.com/" target="_blank" rel="noopener">
+                Evidence 2
+              </a> · <a href="https://docs.grainledger.com/intro" target="_blank" rel="noopener">
+                Evidence 3
+              </a>
+          </td>
+        </tr>
+      
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+  <div class="container">
+
+    <p>
+      <strong>Composio App Research Agent</strong>
+    </p>
+
+    <p>
+      Research set: 100 apps · Evidence-backed structured output ·
+      Human verification loop
+    </p>
+
+    <p>
+      Source data:
+      <code>
+        data/verified/all.json
+      </code>
+    </p>
+
+  </div>
+
+</footer>
+
+<script>
+
+const search =
+  document.getElementById(
+    "appSearch"
+  );
+
+const table =
+  document.getElementById(
+    "appsTable"
+  );
+
+search.addEventListener(
+  "input",
+  () => {
+
+    const query =
+      search.value
+        .toLowerCase()
+        .trim();
+
+    const rows =
+      table.querySelectorAll(
+        "tbody tr"
+      );
+
+    rows.forEach(
+      (row) => {
+
+        const text =
+          row.textContent
+            .toLowerCase();
+
+        row.style.display =
+          text.includes(query)
+            ? ""
+            : "none";
+
+      }
+    );
+
+  }
+);
+
+</script>
+
+</body>
+
+</html>
